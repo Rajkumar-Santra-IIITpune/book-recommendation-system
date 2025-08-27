@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Recommendation System</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-book"></i> BookMatch</h1>
+      <p>Find your next favorite read</p>
+    </header>
+
+    <div id="popular-books-container" class="hidden">
+      <h2>Top 10 Popular Books</h2>
+      <p class="book-hint"><i class="fas fa-info-circle"></i> Click any book to get similar recommendations</p>
+      <div id="popular-books" class="book-grid"></div>
+    </div>
+
+    <div class="search-section">
+      <h2>Find Personalized Recommendations</h2>
+      <div class="search-container">
+        <div class="search-box">
+          <input 
+            type="text" 
+            id="book-search" 
+            placeholder="Start typing a book title..." 
+            autocomplete="off"
+          >
+          <button id="search-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <div id="suggestions-container" class="hidden"></div>
+      </div>
+      
+      <div class="recommendation-options">
+        <label for="num-recommendations">Number of recommendations:</label>
+        <select id="num-recommendations">
+          <option value="3">3</option>
+          <option value="5" selected>5</option>
+          <option value="10">10</option>
+          <option value="15">15</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="loading" class="hidden">
+      <div class="spinner"></div>
+      <p>Finding recommendations...</p>
+    </div>
+
+    <div id="error-message" class="hidden"></div>
+
+    <div id="selected-book" class="hidden">
+      <h2>Based on your interest in:</h2>
+      <div class="selected-book-info">
+        <h3 id="selected-book-title"></h3>
+      </div>
+    </div>
+
+    <div id="recommendations-container" class="hidden">
+      <h2>You might also enjoy:</h2>
+      <div id="recommendations" class="book-grid"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Powered by BookMatch Recommendation Engine</p>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
+</html>
